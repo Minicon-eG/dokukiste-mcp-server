@@ -1,8 +1,8 @@
 # API coverage
 
-Baseline: public DokuKiste OpenAPI 3.0.4, API v13.90.0, verified against backend release commit `ac692f81685479a1c65a32375683da97d68bf7b1`. Only the public API specification and reviewed route metadata are included; backend source code is not distributed.
+Baseline: public DokuKiste OpenAPI 3.0.4, API v13.95.6, verified against backend release commit `716f5eb8816435c9901998a181cf6dbbd8783b25`. Only the public API specification and reviewed route metadata are included; backend source code is not distributed.
 
-This profile contains **860 reviewed HTTP operations**, including backward-compatible route aliases. The companion profile is disjoint. Read-only mode exposes only operations explicitly classified as read-only. The capabilities tool reports the actual instance version and available count.
+This profile contains **925 reviewed HTTP operations**, including backward-compatible route aliases. The companion profile is disjoint. Read-only mode exposes only operations explicitly classified as read-only. The capabilities tool reports the actual instance version and available count.
 
 Live mode loads the instance's specification on startup. Reviewed methods/routes must still exist; schemas come from that instance. Newly added or unreviewed methods/routes are not automatically exposed. The weekly contract workflow detects changed/removed inputs and new unreviewed routes. Update the reviewed policy before releasing support for new operations.
 
@@ -22,6 +22,7 @@ Browser login/registration/password flows, OAuth callbacks, webhook receivers, p
 | AccountingOpos | 3 |
 | AccountingReconciliation | 5 |
 | AccountingReports | 4 |
+| AccountingSkrSpecialAccounts | 1 |
 | AccountingTaxProfile | 2 |
 | AccountingVat | 4 |
 | AccountingVatSplitCorrection | 1 |
@@ -80,6 +81,7 @@ Browser login/registration/password flows, OAuth callbacks, webhook receivers, p
 | GobdProcessDocumentation | 7 |
 | HybridSearch | 3 |
 | ImportExport | 11 |
+| LetterLayouts | 21 |
 | LinkedDocuments | 4 |
 | LoanManagement | 12 |
 | Mail | 47 |
@@ -101,7 +103,7 @@ Browser login/registration/password flows, OAuth callbacks, webhook receivers, p
 | NotificationHistory | 6 |
 | Notifications | 5 |
 | OneTimeShare | 3 |
-| OutgoingInvoices | 19 |
+| OutgoingInvoices | 20 |
 | PageContentRag | 3 |
 | PaymentSchedule | 2 |
 | PdfFileUpdate | 3 |
@@ -130,7 +132,7 @@ Browser login/registration/password flows, OAuth callbacks, webhook receivers, p
 | RuleCatalog | 2 |
 | RulesGraph | 1 |
 | SalesDocumentSigning | 3 |
-| SalesDocuments | 15 |
+| SalesDocuments | 16 |
 | SalesTemplates | 29 |
 | SavedSearch | 6 |
 | SavedTree | 5 |
@@ -144,6 +146,12 @@ Browser login/registration/password flows, OAuth callbacks, webhook receivers, p
 | Tags | 6 |
 | TaxTypes | 2 |
 | Thumbnails | 2 |
+| TimeAbsences | 8 |
+| TimeAdministration | 19 |
+| TimeEntryCommands | 4 |
+| TimeExports | 2 |
+| TimeRecords | 7 |
+| TimeTrackingCalendar | 1 |
 | TransactionDocumentRules | 14 |
 | User | 2 |
 | ValidationResults | 2 |

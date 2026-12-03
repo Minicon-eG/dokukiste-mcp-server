@@ -2,7 +2,7 @@
   "openapi": "3.0.4",
   "info": {
     "title": "DokuKiste API",
-    "version": "v13.90.0"
+    "version": "v13.95.6"
   },
   "paths": {
     "/api/accounting/accruals": {
@@ -2928,6 +2928,42 @@
             "description": "OK"
           }
         }
+      },
+      "post": {
+        "tags": [
+          "AccountingReports"
+        ],
+        "summary": "Create Manual Entry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.CreateManualJournalEntryRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.CreateManualJournalEntryRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.CreateManualJournalEntryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
       }
     },
     "/api/accounting/susa": {
@@ -3282,6 +3318,72 @@
         "responses": {
           "409": {
             "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/api/accounting/mandants/{mandant}/skr-special-accounts": {
+      "get": {
+        "tags": [
+          "AccountingSkrSpecialAccounts"
+        ],
+        "summary": "Get",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AccountingSkrSpecialAccounts"
+        ],
+        "summary": "Save",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.MandantSkrSpecialAccounts"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.MandantSkrSpecialAccounts"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.MandantSkrSpecialAccounts"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
           }
         }
       }
@@ -7017,6 +7119,35 @@
               "format": "int32",
               "default": 50
             }
+          },
+          {
+            "name": "matchStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confidenceOperator",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confidencePercent",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "confidenceSort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7096,6 +7227,43 @@
             "schema": {
               "type": "number",
               "format": "double"
+            }
+          },
+          {
+            "name": "absAmount",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "matchStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confidenceOperator",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confidencePercent",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "confidenceSort",
+            "in": "query",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -21630,6 +21798,786 @@
         }
       }
     },
+    "/api/accounting/layouts/{mandant}": {
+      "get": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Book",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Create",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutVersionDtoBody"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutVersionDtoBody"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutVersionDtoBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/geometry": {
+      "get": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Geometry",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/{id}": {
+      "get": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Get",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Delete",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/{id}/versions": {
+      "get": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Versions",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Create Version",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutVersionDtoBody"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutVersionDtoBody"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutVersionDtoBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/placeholders": {
+      "get": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Placeholders",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/fonts": {
+      "get": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Fonts",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/from-seed/{seedId}": {
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Create From Seed",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seedId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutNameDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutNameDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutNameDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/{id}/name": {
+      "put": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Rename",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutNameDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutNameDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.LetterLayoutNameDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/{id}/default": {
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Standard",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/{id}/duplicate": {
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Duplicate",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/{id}/versions/{version}/restore": {
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Restore",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/sanitize": {
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Sanitize",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutPreviewRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutPreviewRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutPreviewRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/preview": {
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Preview",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutPreviewRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutPreviewRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutPreviewRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/{id}/preview": {
+      "get": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Preview Stored",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/{id}/logo": {
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Upload Logo",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Delete Logo",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Logo",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/accounting/layouts/{mandant}/assistant": {
+      "post": {
+        "tags": [
+          "LetterLayouts"
+        ],
+        "summary": "Assist",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Services.Accounting.Layouts.LetterLayoutAssistanceRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Services.Accounting.Layouts.LetterLayoutAssistanceRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Services.Accounting.Layouts.LetterLayoutAssistanceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "502": {
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/api/LexofficeSettings": {
       "get": {
         "tags": [
@@ -30368,6 +31316,54 @@
         }
       }
     },
+    "/api/accounting/invoices/{id}/letter-layout": {
+      "put": {
+        "tags": [
+          "OutgoingInvoices"
+        ],
+        "summary": "Letter Layout",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
     "/api/accounting/invoices/{id}/finalize": {
       "post": {
         "tags": [
@@ -36793,6 +37789,62 @@
         "responses": {
           "204": {
             "description": "No Content"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        }
+      }
+    },
+    "/api/accounting/sales-documents/{kind}/{id}/letter-layout": {
+      "put": {
+        "tags": [
+          "SalesDocuments"
+        ],
+        "summary": "Letter Layout",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
           },
           "409": {
             "description": "Conflict"
@@ -43270,6 +44322,1134 @@
         }
       }
     },
+    "/api/time-tracking/absences/preview": {
+      "post": {
+        "tags": [
+          "TimeAbsences"
+        ],
+        "summary": "Preview",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AbsenceRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AbsenceRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AbsenceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/absences": {
+      "post": {
+        "tags": [
+          "TimeAbsences"
+        ],
+        "summary": "Request Absence",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AbsenceRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AbsenceRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AbsenceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/absences/{id}/approve": {
+      "post": {
+        "tags": [
+          "TimeAbsences"
+        ],
+        "summary": "Approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DecisionNoteDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DecisionNoteDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DecisionNoteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/absences/{id}/reject": {
+      "post": {
+        "tags": [
+          "TimeAbsences"
+        ],
+        "summary": "Reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DecisionNoteDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DecisionNoteDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DecisionNoteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/absences/{id}/cancel": {
+      "post": {
+        "tags": [
+          "TimeAbsences"
+        ],
+        "summary": "Cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/me/absences": {
+      "get": {
+        "tags": [
+          "TimeAbsences"
+        ],
+        "summary": "Mine",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/inbox": {
+      "get": {
+        "tags": [
+          "TimeAbsences"
+        ],
+        "summary": "Inbox",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/me/viewers": {
+      "get": {
+        "tags": [
+          "TimeAbsences"
+        ],
+        "summary": "Viewers",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/me/teams": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Mine",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/teams": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Teams",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Create Team",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.TeamRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.TeamRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.TeamRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/teams/{id}": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Team",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Update Team",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.TeamRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.TeamRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.TeamRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Archive Team",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/teams/{id}/members": {
+      "post": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Add Members",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AddMembersDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AddMembersDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AddMembersDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/memberships/{id}/end": {
+      "post": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "End Membership",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.EndMembershipDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.EndMembershipDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.EndMembershipDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/teams/overview": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Overview",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/employees": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Employees",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/employees/{id}/profile": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Profile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Save Profile",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.ProfileRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.ProfileRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.ProfileRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/schedule-templates": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Templates",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/hr-grants": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Grants",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Give Grant",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.HrGrantRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.HrGrantRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.HrGrantRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Revoke Grants",
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/hr-grants/{id}": {
+      "delete": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Revoke Grant",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/month-locks": {
+      "get": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Month Locks",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "TimeAdministration"
+        ],
+        "summary": "Lock Month",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.MonthLockRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.MonthLockRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.MonthLockRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/me/clock": {
+      "post": {
+        "tags": [
+          "TimeEntryCommands"
+        ],
+        "summary": "Clock",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.ClockRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.ClockRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.ClockRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/entries": {
+      "post": {
+        "tags": [
+          "TimeEntryCommands"
+        ],
+        "summary": "Note",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.EntryRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.EntryRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.EntryRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/entries/{chainId}/corrections": {
+      "post": {
+        "tags": [
+          "TimeEntryCommands"
+        ],
+        "summary": "Correct",
+        "parameters": [
+          {
+            "name": "chainId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.CorrectionRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.CorrectionRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.CorrectionRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/entries/{chainId}/corrections/decision": {
+      "post": {
+        "tags": [
+          "TimeEntryCommands"
+        ],
+        "summary": "Decide",
+        "parameters": [
+          {
+            "name": "chainId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.CorrectionDecisionDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.CorrectionDecisionDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.CorrectionDecisionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/export/csv": {
+      "get": {
+        "tags": [
+          "TimeExports"
+        ],
+        "summary": "Csv",
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/export/pdf": {
+      "get": {
+        "tags": [
+          "TimeExports"
+        ],
+        "summary": "Pdf",
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/me/today": {
+      "get": {
+        "tags": [
+          "TimeRecords"
+        ],
+        "summary": "Today",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/me/week": {
+      "get": {
+        "tags": [
+          "TimeRecords"
+        ],
+        "summary": "Week",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/employees/{id}/month": {
+      "get": {
+        "tags": [
+          "TimeRecords"
+        ],
+        "summary": "Month",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/employees/{id}/balance": {
+      "get": {
+        "tags": [
+          "TimeRecords"
+        ],
+        "summary": "Balance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/employees/{id}/entries": {
+      "get": {
+        "tags": [
+          "TimeRecords"
+        ],
+        "summary": "Entries",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/entries/{chainId}/history": {
+      "get": {
+        "tags": [
+          "TimeRecords"
+        ],
+        "summary": "History",
+        "parameters": [
+          {
+            "name": "chainId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/violations": {
+      "get": {
+        "tags": [
+          "TimeRecords"
+        ],
+        "summary": "Violations",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/time-tracking/calendar": {
+      "get": {
+        "tags": [
+          "TimeTrackingCalendar"
+        ],
+        "summary": "Calendar",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/banking/transaction-document-rules": {
       "get": {
         "tags": [
@@ -45958,6 +48138,154 @@
         ],
         "type": "string"
       },
+      "Minicon.Dokukiste.Domain.Accounting.Layouts.LetterColors": {
+        "type": "object",
+        "properties": {
+          "accent": {
+            "type": "string",
+            "nullable": true
+          },
+          "ink": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Domain.Accounting.Layouts.LetterFont": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string",
+            "nullable": true
+          },
+          "size": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Domain.Accounting.Layouts.LetterLayout": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "mandant": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "isArchived": {
+            "type": "boolean"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Layouts.LetterLayoutVersion"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Domain.Accounting.Layouts.LetterLayoutVersion": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "firstPageHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "followingPagesHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "css": {
+            "type": "string",
+            "nullable": true
+          },
+          "logo": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Layouts.LetterLogo"
+          },
+          "colors": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Layouts.LetterColors"
+          },
+          "font": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Layouts.LetterFont"
+          },
+          "firstPageMargins": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Layouts.LetterMargins"
+          },
+          "followingPagesMargins": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Layouts.LetterMargins"
+          },
+          "savedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "savedBy": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Domain.Accounting.Layouts.LetterLogo": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "nullable": true
+          },
+          "sha256": {
+            "type": "string",
+            "nullable": true
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Domain.Accounting.Layouts.LetterMargins": {
+        "type": "object",
+        "properties": {
+          "top": {
+            "type": "number",
+            "format": "double"
+          },
+          "bottom": {
+            "type": "number",
+            "format": "double"
+          },
+          "left": {
+            "type": "number",
+            "format": "double"
+          },
+          "right": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
       "Minicon.Dokukiste.Domain.Accounting.LetterSignatory": {
         "type": "object",
         "properties": {
@@ -46071,6 +48399,23 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.MandantMappingEntry"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Domain.Accounting.MandantSkrSpecialAccounts": {
+        "type": "object",
+        "properties": {
+          "mandantName": {
+            "type": "string",
+            "nullable": true
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.SkrAccountPair"
             },
             "nullable": true
           }
@@ -46364,6 +48709,24 @@
           "received"
         ],
         "type": "string"
+      },
+      "Minicon.Dokukiste.Domain.Accounting.SkrAccountPair": {
+        "type": "object",
+        "properties": {
+          "skr03": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skr04": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "Minicon.Dokukiste.Domain.Accounting.StoredEInvoiceData": {
         "type": "object",
@@ -47388,6 +49751,26 @@
           "jevPageImages": {
             "type": "boolean"
           },
+          "jevDocumentTypeThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "jevChoiceFieldThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "jevPartyRoleThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "jevTagCertainThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "jevTagPlausibleThreshold": {
+            "type": "number",
+            "format": "double"
+          },
           "planningModule": {
             "type": "boolean"
           },
@@ -47395,6 +49778,9 @@
             "type": "boolean"
           },
           "calendarModule": {
+            "type": "boolean"
+          },
+          "timeTrackingModule": {
             "type": "boolean"
           }
         },
@@ -54109,6 +56495,56 @@
           "taxAmount": {
             "type": "number",
             "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Mail.Letters.DinLetterGeometry": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "number",
+            "format": "float",
+            "readOnly": true
+          },
+          "height": {
+            "type": "number",
+            "format": "float",
+            "readOnly": true
+          },
+          "returnAddress": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Mail.Letters.LetterZone"
+          },
+          "recipient": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Mail.Letters.LetterZone"
+          },
+          "information": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Mail.Letters.LetterZone"
+          },
+          "body": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Mail.Letters.LetterZone"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Mail.Letters.LetterZone": {
+        "type": "object",
+        "properties": {
+          "left": {
+            "type": "number",
+            "format": "float"
+          },
+          "top": {
+            "type": "number",
+            "format": "float"
+          },
+          "width": {
+            "type": "number",
+            "format": "float"
+          },
+          "height": {
+            "type": "number",
+            "format": "float"
           }
         },
         "additionalProperties": false
@@ -62913,6 +65349,65 @@
         },
         "additionalProperties": false
       },
+      "Minicon.Dokukiste.Web.Controller.CreateManualJournalEntryRequest": {
+        "type": "object",
+        "properties": {
+          "bookingDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "debitAccount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "creditAccount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "taxKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "text": {
+            "type": "string",
+            "nullable": true
+          },
+          "documentNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "costCenter": {
+            "type": "string",
+            "nullable": true
+          },
+          "mandant": {
+            "type": "string",
+            "nullable": true
+          },
+          "serviceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "linkedDocumentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "Minicon.Dokukiste.Web.Controller.CreateOneTimeShareRequest": {
         "type": "object",
         "properties": {
@@ -63203,6 +65698,28 @@
         },
         "additionalProperties": false
       },
+      "Minicon.Dokukiste.Web.Controller.DatevAccountTranslationDto": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "target": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "origin": {
+            "type": "string",
+            "nullable": true
+          },
+          "rowCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "Minicon.Dokukiste.Web.Controller.DatevBatchConfirmRequestDto": {
         "type": "object",
         "properties": {
@@ -63353,6 +65870,24 @@
           },
           "framework": {
             "type": "string",
+            "nullable": true
+          },
+          "targetFramework": {
+            "type": "string",
+            "nullable": true
+          },
+          "accountTranslations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.DatevAccountTranslationDto"
+            },
+            "nullable": true
+          },
+          "untranslatedAccounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.DatevUntranslatedAccountDto"
+            },
             "nullable": true
           },
           "targetStatus": {
@@ -64052,6 +66587,20 @@
           "gapText": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.DatevUntranslatedAccountDto": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rowCount": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -68381,6 +70930,95 @@
           },
           "contraAccountTranslated": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.LetterLayoutNameDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.LetterLayoutVersionDtoBody": {
+        "type": "object",
+        "properties": {
+          "firstPageHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "followingPagesHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "css": {
+            "type": "string",
+            "nullable": true
+          },
+          "accentColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "inkColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "fontFamily": {
+            "type": "string",
+            "nullable": true
+          },
+          "fontSize": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "firstPageTop": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "firstPageBottom": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "firstPageLeft": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "firstPageRight": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "followingPagesTop": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "followingPagesBottom": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "followingPagesLeft": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "followingPagesRight": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -78332,6 +80970,10 @@
             "format": "int32",
             "nullable": true
           },
+          "taxKey": {
+            "type": "string",
+            "nullable": true
+          },
           "reason": {
             "type": "string",
             "nullable": true
@@ -79973,6 +82615,259 @@
         },
         "additionalProperties": false
       },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AbsenceRequestDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "nullable": true
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "halfDayStart": {
+            "type": "boolean"
+          },
+          "halfDayEnd": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.AddMembersDto": {
+        "type": "object",
+        "properties": {
+          "employeeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.ClockRequestDto": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.CorrectionDecisionDto": {
+        "type": "object",
+        "properties": {
+          "approved": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.CorrectionRequestDto": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DecisionNoteDto": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DeputyRequestDto": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.EndMembershipDto": {
+        "type": "object",
+        "properties": {
+          "validTo": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.EntryRequestDto": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "kind": {
+            "type": "string",
+            "nullable": true
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.HrGrantRequestDto": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.MonthLockRequestDto": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "month": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.ProfileRequestDto": {
+        "type": "object",
+        "properties": {
+          "federalState": {
+            "type": "string",
+            "nullable": true
+          },
+          "weeklySchedule": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "scheduleValidFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "annualVacationDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "entryDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "exitDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "trackingStart": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.TeamRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "approvalMode": {
+            "type": "string",
+            "nullable": true
+          },
+          "leadEmployeeIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "deputies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TimeTracking.Dtos.DeputyRequestDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "Minicon.Dokukiste.Web.Controller.ToggleCheckedResponse": {
         "type": "object",
         "properties": {
@@ -80098,6 +82993,9 @@
       "Minicon.Dokukiste.Web.Controller.TransactionDto": {
         "type": "object",
         "properties": {
+          "bestSuggestion": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.TransactionSuggestionDto"
+          },
           "id": {
             "type": "string",
             "nullable": true
@@ -80384,6 +83282,43 @@
             "items": {
               "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.ProposedLineDto"
             },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Controller.TransactionSuggestionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "transactionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "documentId": {
+            "type": "string",
+            "nullable": true
+          },
+          "confidence": {
+            "type": "number",
+            "format": "double"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "documentFileName": {
+            "type": "string",
+            "nullable": true
+          },
+          "documentCompanyName": {
+            "type": "string",
             "nullable": true
           }
         },
@@ -85191,6 +88126,241 @@
         },
         "additionalProperties": false
       },
+      "Minicon.Dokukiste.Web.Models.Accounting.LetterFontDto": {
+        "type": "object",
+        "properties": {
+          "family": {
+            "type": "string",
+            "nullable": true
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutBookDto": {
+        "type": "object",
+        "properties": {
+          "layouts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutSummaryDto"
+            },
+            "nullable": true
+          },
+          "defaultLayoutId": {
+            "type": "string",
+            "nullable": true
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutSeedDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto": {
+        "type": "object",
+        "properties": {
+          "layoutId": {
+            "type": "string",
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutPreviewRequestDto": {
+        "type": "object",
+        "properties": {
+          "layoutId": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstPageHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "followingPagesHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "css": {
+            "type": "string",
+            "nullable": true
+          },
+          "accentColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "inkColor": {
+            "type": "string",
+            "nullable": true
+          },
+          "fontFamily": {
+            "type": "string",
+            "nullable": true
+          },
+          "fontSize": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "firstPageTop": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "firstPageBottom": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "firstPageLeft": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "firstPageRight": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "followingPagesTop": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "followingPagesBottom": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "followingPagesLeft": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "followingPagesRight": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutSanitizedDto": {
+        "type": "object",
+        "properties": {
+          "html": {
+            "type": "string",
+            "nullable": true
+          },
+          "followingPagesHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "css": {
+            "type": "string",
+            "nullable": true
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "unknown": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutSeedDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "mandant": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "savedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "savedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "hasLogo": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutVersionDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "savedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "savedBy": {
+            "type": "string",
+            "nullable": true
+          },
+          "isCurrent": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
       "Minicon.Dokukiste.Web.Models.Accounting.MandantProposalsDto": {
         "type": "object",
         "properties": {
@@ -85342,6 +88512,10 @@
           "expenseAccount": {
             "type": "integer",
             "format": "int32",
+            "nullable": true
+          },
+          "letterLayoutId": {
+            "type": "string",
             "nullable": true
           }
         },
@@ -85559,6 +88733,9 @@
               "type": "string"
             },
             "nullable": true
+          },
+          "letterLayout": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto"
           }
         },
         "additionalProperties": false
@@ -86752,6 +89929,10 @@
           },
           "hidePrices": {
             "type": "boolean"
+          },
+          "letterLayoutId": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -86935,6 +90116,9 @@
               "type": "string"
             },
             "nullable": true
+          },
+          "letterLayout": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Models.Accounting.LetterLayoutChoiceDto"
           }
         },
         "additionalProperties": false
@@ -87025,6 +90209,22 @@
           },
           "note": {
             "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Models.Accounting.SavedLetterLayoutDto": {
+        "type": "object",
+        "properties": {
+          "layout": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Layouts.LetterLayout"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
             "nullable": true
           }
         },
@@ -87406,7 +90606,7 @@
         },
         "additionalProperties": false
       },
-      "Minicon.Dokukiste.Web.Models.ApiResponse`1[System.Collections.Generic.List`1[[Minicon.Dokukiste.Web.Dtos.CommentWithDocumentDto, Minicon.Dokukiste.Web, Version=13.90.0.0, Culture=neutral, PublicKeyToken=null]]]": {
+      "Minicon.Dokukiste.Web.Models.ApiResponse`1[System.Collections.Generic.List`1[[Minicon.Dokukiste.Web.Dtos.CommentWithDocumentDto, Minicon.Dokukiste.Web, Version=13.95.0.0, Culture=neutral, PublicKeyToken=null]]]": {
         "type": "object",
         "properties": {
           "success": {
@@ -87430,7 +90630,7 @@
         },
         "additionalProperties": false
       },
-      "Minicon.Dokukiste.Web.Models.ApiResponse`1[System.Collections.Generic.List`1[[Minicon.Dokukiste.Web.Dtos.RecentlyEditedDocumentDto, Minicon.Dokukiste.Web, Version=13.90.0.0, Culture=neutral, PublicKeyToken=null]]]": {
+      "Minicon.Dokukiste.Web.Models.ApiResponse`1[System.Collections.Generic.List`1[[Minicon.Dokukiste.Web.Dtos.RecentlyEditedDocumentDto, Minicon.Dokukiste.Web, Version=13.95.0.0, Culture=neutral, PublicKeyToken=null]]]": {
         "type": "object",
         "properties": {
           "success": {
@@ -88810,6 +92010,93 @@
             "nullable": true
           },
           "bodyHtml": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Services.Accounting.Layouts.LetterLayoutAssistance": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": "string",
+            "nullable": true
+          },
+          "html": {
+            "type": "string",
+            "nullable": true
+          },
+          "followingPagesHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "css": {
+            "type": "string",
+            "nullable": true
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Services.Accounting.Layouts.LetterLayoutAssistanceRequest": {
+        "type": "object",
+        "properties": {
+          "mandant": {
+            "type": "string",
+            "nullable": true
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Services.Accounting.Layouts.LetterLayoutChatMessage"
+            },
+            "nullable": true
+          },
+          "firstPageHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "followingPagesHtml": {
+            "type": "string",
+            "nullable": true
+          },
+          "css": {
+            "type": "string",
+            "nullable": true
+          },
+          "instruction": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Web.Services.Accounting.Layouts.LetterLayoutChatMessage": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "content": {
             "type": "string",
             "nullable": true
           }

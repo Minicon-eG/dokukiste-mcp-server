@@ -189,4 +189,6 @@ test('reminder-to-invoice workflow is reviewed: read-only suggestions, confirmed
   assert.ok(admin.operations.some(operation => operation.id === 'PUT /api/accounting/signatory/{mandant}'));
   assert.ok([...standard.operations, ...admin.operations].every(operation => !operation.path.startsWith('/api/public/signing/')));
   assert.ok([...standard.operations, ...admin.operations].every(operation => !operation.path.startsWith('/api/issue-bot/')));
+  assert.ok(admin.operations.some(operation => operation.id === 'POST /api/accounting/journal'));
+  assert.ok(registry.find('GET /api/time-tracking/calendar').readOnly);
 });
