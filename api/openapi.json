@@ -19510,83 +19510,6 @@
         }
       }
     },
-    "/api/issue-bot/providers": {
-      "get": {
-        "tags": [
-          "IssueBot"
-        ],
-        "summary": "Get Providers Async",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/issue-bot/chat": {
-      "post": {
-        "tags": [
-          "IssueBot"
-        ],
-        "summary": "Chat Async",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotChatRequestDto"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotChatRequestDto"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotChatRequestDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/issue-bot/create-issue": {
-      "post": {
-        "tags": [
-          "IssueBot"
-        ],
-        "summary": "Create Issue Async",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotCreateIssueRequestDto"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotCreateIssueRequestDto"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotCreateIssueRequestDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/learning/courses": {
       "get": {
         "tags": [
@@ -61760,62 +61683,6 @@
         },
         "additionalProperties": false
       },
-      "Minicon.Dokukiste.Web.Controller.IssueBotChatAttachmentMetaDto": {
-        "type": "object",
-        "properties": {
-          "fileName": {
-            "type": "string",
-            "nullable": true
-          },
-          "contentType": {
-            "type": "string",
-            "nullable": true
-          },
-          "size": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "contentBase64": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "Minicon.Dokukiste.Web.Controller.IssueBotChatMessageDto": {
-        "type": "object",
-        "properties": {
-          "role": {
-            "type": "string",
-            "nullable": true
-          },
-          "content": {
-            "type": "string",
-            "nullable": true
-          },
-          "attachments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotChatAttachmentMetaDto"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "Minicon.Dokukiste.Web.Controller.IssueBotChatRequestDto": {
-        "type": "object",
-        "properties": {
-          "messages": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotChatMessageDto"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "Minicon.Dokukiste.Web.Controller.IssueBotChatResponseDto": {
         "type": "object",
         "properties": {
@@ -61829,52 +61696,6 @@
           },
           "model": {
             "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "Minicon.Dokukiste.Web.Controller.IssueBotCreateIssueAttachmentDto": {
-        "type": "object",
-        "properties": {
-          "fileName": {
-            "type": "string",
-            "nullable": true
-          },
-          "contentType": {
-            "type": "string",
-            "nullable": true
-          },
-          "contentBase64": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "Minicon.Dokukiste.Web.Controller.IssueBotCreateIssueRequestDto": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "nullable": true
-          },
-          "body": {
-            "type": "string",
-            "nullable": true
-          },
-          "labels": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "nullable": true
-          },
-          "attachments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Controller.IssueBotCreateIssueAttachmentDto"
-            },
             "nullable": true
           }
         },
