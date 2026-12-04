@@ -1,8 +1,8 @@
 # API coverage
 
-Baseline: public DokuKiste OpenAPI 3.0.4, API v13.80.0, verified against backend commit `9406030dd34d04f05c6ae9e51e82811fe64dba08`. No controller or DTO API changes exist between v13.80.0 and this commit. Only the public API specification and reviewed route metadata are included; backend source code is not distributed.
+Baseline: public DokuKiste OpenAPI 3.0.4, API v13.80.0, verified against backend commit `9406030dd34d04f05c6ae9e51e82811fe64dba08`. No controller or DTO API changes exist between v13.80.0 and this commit. The request schemas of ten reviewed operations were since reconciled with API v13.95.6, and the three `issue-bot` routes removed in v13.81.0 were dropped; see the changelog. Only the public API specification and reviewed route metadata are included; backend source code is not distributed.
 
-This profile contains **729 reviewed HTTP operations**, including backward-compatible route aliases. The companion profile is disjoint. Read-only mode exposes only operations explicitly classified as read-only. The capabilities tool reports the actual instance version and available count.
+This profile contains **726 reviewed HTTP operations**, including backward-compatible route aliases. The companion profile is disjoint. Read-only mode exposes only operations explicitly classified as read-only. The capabilities tool reports the actual instance version and available count.
 
 Live mode loads the instance's specification on startup. Reviewed methods/routes must still exist; schemas come from that instance. Newly added or unreviewed methods/routes are not automatically exposed. The weekly contract workflow detects changed/removed inputs and new unreviewed routes. Update the reviewed policy before releasing support for new operations.
 
@@ -71,7 +71,6 @@ Browser login/registration/password flows, OAuth callbacks, webhook receivers, b
 | GobdProcessDocumentation | 6 |
 | HybridSearch | 3 |
 | ImportExport | 11 |
-| IssueBot | 3 |
 | LinkedDocuments | 3 |
 | LoanManagement | 12 |
 | Mail | 47 |
