@@ -1,8 +1,8 @@
 # API coverage
 
-Baseline: public DokuKiste OpenAPI 3.0.4, API v13.80.0, verified against backend commit `9406030dd34d04f05c6ae9e51e82811fe64dba08`. No controller or DTO API changes exist between v13.80.0 and this commit. Only the public API specification and reviewed route metadata are included; backend source code is not distributed.
+Baseline: public DokuKiste OpenAPI 3.0.4, API v13.80.0, verified against backend commit `9406030dd34d04f05c6ae9e51e82811fe64dba08`. No controller or DTO API changes exist between v13.80.0 and this commit. Only the public API specification and reviewed route metadata are included; backend source code is not distributed. One later read operation is reviewed individually; see [Individually reviewed additions](#individually-reviewed-additions).
 
-This profile contains **729 reviewed HTTP operations**, including backward-compatible route aliases. The companion profile is disjoint. Read-only mode exposes only operations explicitly classified as read-only. The capabilities tool reports the actual instance version and available count.
+This profile contains **730 reviewed HTTP operations**, including backward-compatible route aliases. The companion profile is disjoint. Read-only mode exposes only operations explicitly classified as read-only. The capabilities tool reports the actual instance version and available count.
 
 Live mode loads the instance's specification on startup. Reviewed methods/routes must still exist; schemas come from that instance. Newly added or unreviewed methods/routes are not automatically exposed. The weekly contract workflow detects changed/removed inputs and new unreviewed routes. Update the reviewed policy before releasing support for new operations.
 
@@ -72,7 +72,7 @@ Browser login/registration/password flows, OAuth callbacks, webhook receivers, b
 | HybridSearch | 3 |
 | ImportExport | 11 |
 | IssueBot | 3 |
-| LinkedDocuments | 3 |
+| LinkedDocuments | 4 |
 | LoanManagement | 12 |
 | Mail | 47 |
 | MailAi | 18 |
@@ -132,3 +132,11 @@ Browser login/registration/password flows, OAuth callbacks, webhook receivers, b
 | User | 2 |
 | ValidationResults | 2 |
 | Version | 1 |
+
+## Individually reviewed additions
+
+Operations added after the v13.80.0 baseline are reviewed one by one. The matrix records the authorization the backend applies, so the profile decision can be checked without backend source.
+
+| Operation | Added in API | Profile | Read/write | Authentication and role | API-key scope | Tenant and visibility | Rationale |
+|---|---|---|---|---|---|---|---|
+| `GET /api/PdfFiles/{id}/linked-documents/reminder-suggestions` | v13.90.0 (schema unchanged in v13.95.6) | standard | read-only | authenticated user; no admin role | none beyond authentication | returns 404 unless the reminder is visible to the caller; only candidate invoices visible to the caller are ranked; the reminder's mandant must be accessible | ranks up to five invoices of the same business partner; it writes nothing. Linking stays `POST /api/PdfFiles/{id}/linked-documents` with `linkType` `ReminderOf`, which needs write mode plus `confirm: true` |

@@ -19966,6 +19966,32 @@
         }
       }
     },
+    "/api/PdfFiles/{id}/linked-documents/reminder-suggestions": {
+      "get": {
+        "tags": [
+          "LinkedDocuments"
+        ],
+        "summary": "Get Reminder Invoice Suggestions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/api/PdfFiles/{id}/linked-documents/{linkedDocumentId}": {
       "delete": {
         "tags": [

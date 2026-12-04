@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Review `GET /api/PdfFiles/{id}/linked-documents/reminder-suggestions` (DokuKiste v13.90.0+) as a read-only standard operation, with an authorization matrix entry. It suggests the original invoices for a reminder; linking stays the existing confirmed write.
+- Add MCP-to-HTTP boundary tests for the suggestion read and the confirmed reminder link.
+
 ## 1.0.0 — 2026-10-13
 
 - Launch as a standalone public Minicon DokuKiste product under MIT.
