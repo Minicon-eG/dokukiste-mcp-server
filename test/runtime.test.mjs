@@ -176,3 +176,65 @@ test('snapshot preserves request properties named examples', () => {
  const referenced = operation.inputSchema.properties.body.$ref.replace('#/$defs/', '');
  assert.ok(operation.inputSchema.$defs[referenced].properties.examples);
 });
+
+const admin = catalog(snapshot, policy, 'admin');
+const modules = { accountingModule: true, accountingInvoicing: true, accountingOrders: true, timeTrackingModule: true, jevPageImages: false, jevTagCertainThreshold: 0.8 };
+
+test('reconciled admin request schemas accept current fields and reject unknown or mistyped ones', () => {
+  const registry = operations(admin, true);
+  const settings = registry.find('PUT /api/feature-modules');
+  const remap = registry.find('PUT /api/accounting/journal/{id}/accounts');
+  registry.validate(settings, { body: modules, confirm: true });
+  assert.throws(() => registry.validate(settings, { body: { ...modules, unknownModule: true }, confirm: true }), /Invalid operation input/);
+  assert.throws(() => registry.validate(settings, { body: { ...modules, timeTrackingModule: 'yes' }, confirm: true }), /Invalid operation input/);
+  assert.throws(() => registry.validate(settings, { body: { ...modules, jevTagCertainThreshold: '0.8' }, confirm: true }), /Invalid operation input/);
+  for (const taxKey of ['9', '', null]) registry.validate(remap, { path: { id: 'entry-1' }, body: { taxKey, reason: 'review' }, confirm: true });
+  assert.throws(() => registry.validate(remap, { path: { id: 'entry-1' }, body: { taxKey: 9 }, confirm: true }), /Invalid operation input/);
+  assert.throws(() => registry.validate(remap, { path: { id: 'entry-1' }, body: { taxKey: '9', taxRate: 19 }, confirm: true }), /Invalid operation input/);
+  assert.throws(() => registry.validate(remap, { path: { id: 'entry-1' }, body: { taxKey: '9' } }), /Invalid operation input/);
+  assert.throws(() => operations(admin, false).find(remap.id), /unavailable/);
+  assert.throws(() => operations(catalog(snapshot, policy, 'standard'), true).find(settings.id), /unavailable/);
+});
+
+test('journal remapping forwards the tax key only as a confirmed, enabled write', async () => {
+  const remap = admin.operations.find(item => item.id === 'PUT /api/accounting/journal/{id}/accounts');
+  const input = { path: { id: 'entry 1' }, body: { taxKey: '9', reason: 'review' }, confirm: true };
+  const captured = [];
+  const fetcher = async (url, init) => { captured.push({ url, init }); return new Response('{}', { headers: { 'content-type': 'application/json' } }); };
+  await assert.rejects(api(config, fetcher).execute(remap, input), /Writes require/);
+  await assert.rejects(api({ ...config, allowWrites: true }, fetcher).execute(remap, { ...input, confirm: false }), /Writes require/);
+  assert.equal(captured.length, 0);
+  await api({ ...config, allowWrites: true }, fetcher).execute(remap, input);
+  assert.equal(captured.length, 1);
+  assert.equal(captured[0].init.method, 'PUT');
+  assert.equal(captured[0].url.pathname, '/api/accounting/journal/entry%201/accounts');
+  assert.deepEqual(JSON.parse(captured[0].init.body), { taxKey: '9', reason: 'review' });
+});
+
+test('feature module settings reach HTTP complete over MCP, and never without write mode or confirmation', { skip: product.profile !== 'admin' }, async () => {
+  const id = 'PUT /api/feature-modules';
+  const bodies = [];
+  const handler = (req, res) => {
+    let text = '';
+    req.on('data', chunk => { text += chunk; });
+    req.on('end', () => { bodies.push(text); res.setHeader('content-type', 'application/json'); res.end(text || '{}'); });
+  };
+  await host(true, handler, async (client, received) => {
+    const count = received.length;
+    const unconfirmed = await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: id, arguments: { body: modules } } });
+    assert.equal(unconfirmed.structuredContent.error.code, 'INVALID_INPUT');
+    const unknown = await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: id, arguments: { body: { ...modules, unknownModule: true }, confirm: true } } });
+    assert.equal(unknown.structuredContent.error.code, 'INVALID_INPUT');
+    assert.equal(received.length, count);
+    const output = await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: id, arguments: { body: modules, confirm: true } } });
+    assert.equal(output.isError, undefined);
+    assert.deepEqual(received.slice(count).map(request => request.method + ' ' + request.url), [id]);
+    assert.deepEqual(JSON.parse(bodies[0]), modules);
+  });
+  await host(false, handler, async (client, received) => {
+    const count = received.length;
+    const output = await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: id, arguments: { body: modules, confirm: true } } });
+    assert.equal(output.structuredContent.error.code, 'OPERATION_UNAVAILABLE');
+    assert.equal(received.length, count);
+  });
+});

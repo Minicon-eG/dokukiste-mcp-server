@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep the bundled snapshot mirrored with the admin product: the request schemas of the admin-only writes `PUT /api/feature-modules` and `PUT /api/accounting/journal/{id}/accounts` follow DokuKiste v13.95.6. This product does not expose either operation; its policy, profile and available operations are unchanged.
+
 ## 1.0.0 — 2026-10-13
 
 - Launch as a standalone public Minicon DokuKiste product under MIT.
