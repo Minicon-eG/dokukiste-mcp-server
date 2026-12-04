@@ -40286,6 +40286,69 @@
         ],
         "type": "string"
       },
+      "Minicon.Dokukiste.Domain.Accounting.Catalog.GoaeCharge": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "nullable": true
+          },
+          "points": {
+            "type": "number",
+            "format": "double"
+          },
+          "factor": {
+            "type": "number",
+            "format": "double"
+          },
+          "justification": {
+            "type": "string",
+            "nullable": true
+          },
+          "kind": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Catalog.GoaeFeeKind"
+          },
+          "agreement": {
+            "type": "boolean"
+          },
+          "pointValue": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "factorThreshold": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "factorMax": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Domain.Accounting.Catalog.GoaeFeeKind": {
+        "enum": [
+          "personal",
+          "technical",
+          "lab"
+        ],
+        "type": "string"
+      },
+      "Minicon.Dokukiste.Domain.Accounting.Catalog.TaxCategoryKind": {
+        "enum": [
+          "standard19",
+          "reduced7",
+          "exemptMedical",
+          "exemptOther",
+          "smallBusiness",
+          "reverseCharge",
+          "notTaxableAbroad"
+        ],
+        "type": "string"
+      },
       "Minicon.Dokukiste.Domain.Accounting.DepreciationEntry": {
         "type": "object",
         "properties": {
@@ -40839,6 +40902,13 @@
         },
         "additionalProperties": false
       },
+      "Minicon.Dokukiste.Domain.Accounting.InvoiceLayout": {
+        "enum": [
+          "standard",
+          "privateMedical"
+        ],
+        "type": "string"
+      },
       "Minicon.Dokukiste.Domain.Accounting.InvoiceParty": {
         "type": "object",
         "properties": {
@@ -40865,6 +40935,32 @@
         },
         "additionalProperties": false
       },
+      "Minicon.Dokukiste.Domain.Accounting.Invoicing.CashDiscountOffer": {
+        "type": "object",
+        "properties": {
+          "percent": {
+            "type": "number",
+            "format": "double"
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "discount": {
+            "type": "number",
+            "format": "double"
+          },
+          "payable": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
       "Minicon.Dokukiste.Domain.Accounting.JournalEntryStatus": {
         "enum": [
           "draft",
@@ -40874,6 +40970,37 @@
           "voided"
         ],
         "type": "string"
+      },
+      "Minicon.Dokukiste.Domain.Accounting.LetterSignatory": {
+        "type": "object",
+        "properties": {
+          "signature": {
+            "type": "string",
+            "format": "byte",
+            "nullable": true
+          },
+          "stamp": {
+            "type": "string",
+            "format": "byte",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Templates.SalesDocumentKind"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
       },
       "Minicon.Dokukiste.Domain.Accounting.MandantKind": {
         "enum": [
@@ -41001,7 +41128,15 @@
             "type": "string",
             "nullable": true
           },
+          "sellerTaxNumber": {
+            "type": "string",
+            "nullable": true
+          },
           "sellerEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "sellerPhone": {
             "type": "string",
             "nullable": true
           },
@@ -41013,6 +41148,10 @@
             "type": "string",
             "nullable": true
           },
+          "bankName": {
+            "type": "string",
+            "nullable": true
+          },
           "paymentTermsNote": {
             "type": "string",
             "nullable": true
@@ -41021,6 +41160,131 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.OutgoingInvoiceLine"
+            },
+            "nullable": true
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "precedingInvoiceNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "precedingInvoiceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "serviceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "servicePeriodStart": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "servicePeriodEnd": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "taxExemptionReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "buyerVatId": {
+            "type": "string",
+            "nullable": true
+          },
+          "buyerEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "introText": {
+            "type": "string",
+            "nullable": true
+          },
+          "closingText": {
+            "type": "string",
+            "nullable": true
+          },
+          "sellerContactName": {
+            "type": "string",
+            "nullable": true
+          },
+          "sellerAccountHolder": {
+            "type": "string",
+            "nullable": true
+          },
+          "sellerWebsite": {
+            "type": "string",
+            "nullable": true
+          },
+          "diagnosis": {
+            "type": "string",
+            "nullable": true
+          },
+          "layout": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.InvoiceLayout"
+          },
+          "additionalNotes": {
+            "type": "string",
+            "nullable": true
+          },
+          "documentKind": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Templates.SalesDocumentKind"
+          },
+          "cashDiscounts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Invoicing.CashDiscountOffer"
+            },
+            "nullable": true
+          },
+          "validUntil": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "deliveryDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "deliveryAddress": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.InvoiceParty"
+          },
+          "hidePrices": {
+            "type": "boolean"
+          },
+          "signatureField": {
+            "type": "boolean"
+          },
+          "signatory": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.LetterSignatory"
+          },
+          "buyerTaxNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "buyerIban": {
+            "type": "string",
+            "nullable": true
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/System.Collections.Generic.KeyValuePair`2[System.String,System.String]"
             },
             "nullable": true
           },
@@ -41064,6 +41328,25 @@
           "vatRate": {
             "type": "number",
             "format": "double"
+          },
+          "catalogItemId": {
+            "type": "string",
+            "nullable": true
+          },
+          "taxCategory": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Catalog.TaxCategoryKind"
+          },
+          "exemptionReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "serviceDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "goae": {
+            "$ref": "#/components/schemas/Minicon.Dokukiste.Domain.Accounting.Catalog.GoaeCharge"
           },
           "netAmount": {
             "type": "number",
@@ -41148,6 +41431,18 @@
           }
         },
         "additionalProperties": false
+      },
+      "Minicon.Dokukiste.Domain.Accounting.Templates.SalesDocumentKind": {
+        "enum": [
+          "quote",
+          "orderConfirmation",
+          "deliveryNote",
+          "invoice",
+          "creditNote",
+          "selfBilledCreditNote",
+          "reminder"
+        ],
+        "type": "string"
       },
       "Minicon.Dokukiste.Domain.AnthropicSettings": {
         "type": "object",
@@ -80637,6 +80932,20 @@
             "items": {
               "$ref": "#/components/schemas/Minicon.Dokukiste.Web.Video.VideoCue"
             },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "System.Collections.Generic.KeyValuePair`2[System.String,System.String]": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "nullable": true
+          },
+          "value": {
+            "type": "string",
             "nullable": true
           }
         },
