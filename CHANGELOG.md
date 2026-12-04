@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Keep the bundled snapshot mirrored with the admin product: the request schemas of the admin-only writes `PUT /api/feature-modules` and `PUT /api/accounting/journal/{id}/accounts` follow DokuKiste v13.95.6. This product does not expose either operation; its policy, profile and available operations are unchanged.
+- Reconcile the request schemas of eight reviewed standard operations with DokuKiste v13.95.6, additions only: banking transaction list and export (match-status and confidence filters, `absAmount`), calendar events (`includeExternal`), mail conversations (`onlyFlagged`), mail send, draft and send-later (`followupAfterDays`, `requestReadReceipt`) and e-invoice generation (invoice layout, document kind, tax categories, cash discounts, delivery, signatory and further optional invoice fields).
+- Drop the three `issue-bot` routes that the API removed in v13.81.0. The standard profile now covers 726 reviewed operations; no operation is added or moved between profiles.
 
 ## 1.0.0 — 2026-10-13
 
