@@ -4154,6 +4154,12 @@
       "readOnly": false,
       "reason": "Controller authorization and product boundary"
     },
+    "GET /api/PdfFiles/{id}/linked-documents/reminder-suggestions": {
+      "profile": "standard",
+      "tag": "LinkedDocuments",
+      "readOnly": true,
+      "reason": "Authenticated read without admin role or API-key scope; the backend shows only reminders and candidate invoices visible to the caller and checks mandant access; linking stays a confirmed POST"
+    },
     "POST /api/loans": {
       "profile": "standard",
       "tag": "LoanManagement",

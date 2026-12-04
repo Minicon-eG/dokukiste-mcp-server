@@ -176,3 +176,59 @@ test('snapshot preserves request properties named examples', () => {
  const referenced = operation.inputSchema.properties.body.$ref.replace('#/$defs/', '');
  assert.ok(operation.inputSchema.$defs[referenced].properties.examples);
 });
+
+const reminderSuggestions = 'GET /api/PdfFiles/{id}/linked-documents/reminder-suggestions';
+const reminderLink = 'POST /api/PdfFiles/{id}/linked-documents';
+const reminderLinkArguments = { path: { id: 'reminder-1' }, body: { targetDocumentId: 'invoice-1', linkType: 'ReminderOf' } };
+const callOperation = (client, operationId, arguments_) => client.callTool({ name: prefix + '_call_operation', arguments: { operationId, arguments: arguments_ } });
+
+test('reminder suggestions reach HTTP only as the reviewed standard read', async () => {
+  const reply = (_req, res) => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ suggestions: [{ documentId: 'invoice-1' }], hint: null })); };
+  await host(false, reply, async (client, received) => {
+    const count = received.length;
+    if (product.profile === 'admin') {
+      const blocked = await callOperation(client, reminderSuggestions, { path: { id: 'reminder-1' } });
+      assert.equal(blocked.structuredContent.error.code, 'OPERATION_UNAVAILABLE');
+      assert.equal(received.length, count);
+      return;
+    }
+    const found = await client.callTool({ name: prefix + '_find_operations', arguments: { query: 'reminder-suggestions' } });
+    assert.deepEqual(found.structuredContent.result.operations.map(operation => [operation.id, operation.readOnly]), [[reminderSuggestions, true]]);
+    const output = await callOperation(client, reminderSuggestions, { path: { id: 'reminder-1' } });
+    assert.equal(output.isError, undefined);
+    assert.equal(output.structuredContent.result.suggestions[0].documentId, 'invoice-1');
+    assert.deepEqual(received.slice(count).map(request => [request.method, request.url, request.key]),
+      [['GET', '/api/PdfFiles/reminder-1/linked-documents/reminder-suggestions', key]]);
+    const after = received.length;
+    for (const invalid of [{ path: { id: '../../ApiKeys' } }, { path: { id: 'reminder-1' }, body: { targetDocumentId: 'x' } }, {}])
+      assert.equal((await callOperation(client, reminderSuggestions, invalid)).isError, true);
+    const write = await callOperation(client, reminderLink, { ...reminderLinkArguments, confirm: true });
+    assert.equal(write.structuredContent.error.code, 'OPERATION_UNAVAILABLE');
+    assert.equal(received.length, after);
+  });
+});
+
+test('linking a reminder needs write mode plus per-call confirmation and stays in the standard profile', async () => {
+  const echo = (req, res) => {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify({ received: JSON.parse(body || '{}') })); });
+  };
+  await host(true, echo, async (client, received) => {
+    const count = received.length;
+    if (product.profile === 'admin') {
+      const blocked = await callOperation(client, reminderLink, { ...reminderLinkArguments, confirm: true });
+      assert.equal(blocked.structuredContent.error.code, 'OPERATION_UNAVAILABLE');
+      assert.equal(received.length, count);
+      return;
+    }
+    const unconfirmed = await callOperation(client, reminderLink, reminderLinkArguments);
+    assert.equal(unconfirmed.isError, true);
+    assert.equal(received.length, count);
+    const confirmed = await callOperation(client, reminderLink, { ...reminderLinkArguments, confirm: true });
+    assert.equal(confirmed.isError, undefined);
+    assert.deepEqual(confirmed.structuredContent.result.received, reminderLinkArguments.body);
+    assert.deepEqual(received.slice(count).map(request => [request.method, request.url, request.key]),
+      [['POST', '/api/PdfFiles/reminder-1/linked-documents', key]]);
+  });
+});
