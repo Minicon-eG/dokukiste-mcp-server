@@ -6204,6 +6204,35 @@
               "format": "int32",
               "default": 50
             }
+          },
+          {
+            "name": "matchStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confidenceOperator",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confidencePercent",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "confidenceSort",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6283,6 +6312,43 @@
             "schema": {
               "type": "number",
               "format": "double"
+            }
+          },
+          {
+            "name": "absAmount",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "matchStatus",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confidenceOperator",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "confidencePercent",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          {
+            "name": "confidenceSort",
+            "in": "query",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -8405,6 +8471,14 @@
           },
           {
             "name": "includeFollowups",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "includeExternal",
             "in": "query",
             "schema": {
               "type": "boolean",
@@ -23858,6 +23932,14 @@
           },
           {
             "name": "onlyUnread",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "onlyFlagged",
             "in": "query",
             "schema": {
               "type": "boolean",
@@ -65641,6 +65723,14 @@
               "type": "string"
             },
             "nullable": true
+          },
+          "requestReadReceipt": {
+            "type": "boolean"
+          },
+          "followupAfterDays": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -65850,6 +65940,11 @@
           },
           "requestReadReceipt": {
             "type": "boolean"
+          },
+          "followupAfterDays": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           },
           "previousDraftFolder": {
             "type": "string",
