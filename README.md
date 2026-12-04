@@ -6,7 +6,7 @@
 
 **An open Minicon product for [DokuKiste](https://dokukiste.de).** Work with documents, companies, mail, banking and FLUSS planning from any MCP-compatible assistant.
 
-Current-instance OpenAPI schemas, correct API-key authentication, useful named tools and a searchable operation catalog. This release covers **729 reviewed operations** in the standard profile, including compatible API route aliases. See [API coverage](docs/API-COVERAGE.md).
+Current-instance OpenAPI schemas, correct API-key authentication, useful named tools and a searchable operation catalog. This release covers **726 reviewed operations** in the standard profile, including compatible API route aliases. See [API coverage](docs/API-COVERAGE.md).
 
 The companion [dokukiste-admin-mcp-server](https://github.com/Minicon-eG/dokukiste-admin-mcp-server) covers the other profile. Both products are standalone and MIT licensed. The DokuKiste backend is not included in this license.
 
