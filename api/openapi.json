@@ -41533,6 +41533,12 @@
           "accountingEInvoice": {
             "type": "boolean"
           },
+          "accountingInvoicing": {
+            "type": "boolean"
+          },
+          "accountingOrders": {
+            "type": "boolean"
+          },
           "accountingEigenbelege": {
             "type": "boolean"
           },
@@ -41584,6 +41590,29 @@
           "documentSplitter": {
             "type": "boolean"
           },
+          "jevPageImages": {
+            "type": "boolean"
+          },
+          "jevDocumentTypeThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "jevChoiceFieldThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "jevPartyRoleThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "jevTagCertainThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "jevTagPlausibleThreshold": {
+            "type": "number",
+            "format": "double"
+          },
           "planningModule": {
             "type": "boolean"
           },
@@ -41591,6 +41620,9 @@
             "type": "boolean"
           },
           "calendarModule": {
+            "type": "boolean"
+          },
+          "timeTrackingModule": {
             "type": "boolean"
           }
         },
@@ -71574,6 +71606,10 @@
           "creditAccount": {
             "type": "integer",
             "format": "int32",
+            "nullable": true
+          },
+          "taxKey": {
+            "type": "string",
             "nullable": true
           },
           "reason": {
