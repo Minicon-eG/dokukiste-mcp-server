@@ -14,3 +14,7 @@ API keys are sent in `X-API-Key`, not as bearer JWTs. The document detail route 
 Enable writes only if your tasks need them. Each write requires `confirm: true`. Use separate least-privilege keys for standard and admin. Disabled features, absent scopes and document/tenant visibility restrictions remain enforced by DokuKiste.
 
 The old standalone repository is retained as an archived migration pointer. Embedded implementations are removed from the private backend so releases and fixes have one public home per product.
+
+## After 1.0.0
+
+The three `/api/issue-bot/*` operations were removed from the reviewed policy because DokuKiste dropped the routes in v13.81.0. Against an older instance that still serves them, they are unavailable from this connector in live and snapshot mode; remain on 1.0.0 if you depend on them.
