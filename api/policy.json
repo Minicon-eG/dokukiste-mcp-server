@@ -4028,24 +4028,6 @@
       "readOnly": false,
       "reason": "Controller authorization and product boundary"
     },
-    "GET /api/issue-bot/providers": {
-      "profile": "standard",
-      "tag": "IssueBot",
-      "readOnly": true,
-      "reason": "Controller authorization and product boundary"
-    },
-    "POST /api/issue-bot/chat": {
-      "profile": "standard",
-      "tag": "IssueBot",
-      "readOnly": false,
-      "reason": "Controller authorization and product boundary"
-    },
-    "POST /api/issue-bot/create-issue": {
-      "profile": "standard",
-      "tag": "IssueBot",
-      "readOnly": false,
-      "reason": "Controller authorization and product boundary"
-    },
     "GET /api/learning/courses": {
       "profile": "admin",
       "tag": "Learning",
