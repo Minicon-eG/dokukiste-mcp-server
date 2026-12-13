@@ -178,7 +178,12 @@ test('snapshot preserves request properties named examples', () => {
 });
 
 const admin = catalog(snapshot, policy, 'admin');
-const modules = { accountingModule: true, accountingInvoicing: true, accountingOrders: true, timeTrackingModule: true, jevPageImages: false, jevTagCertainThreshold: 0.8 };
+const moduleSchema = snapshot.components.schemas['Minicon.Dokukiste.Domain.Features.FeatureModuleSettings'].properties;
+// PUT /api/feature-modules replaces the stored object, so the fixture carries every current setting.
+const modules = Object.fromEntries(Object.entries(moduleSchema).map(([name, property]) =>
+  [name, property.type === 'boolean' ? true : property.type === 'integer' ? 1 : property.type === 'number' ? 0.6 : 'value']));
+const reconciled = ['accountingInvoicing', 'accountingOrders', 'timeTrackingModule', 'jevPageImages', 'jevDocumentTypeThreshold',
+  'jevChoiceFieldThreshold', 'jevPartyRoleThreshold', 'jevTagCertainThreshold', 'jevTagPlausibleThreshold'];
 
 test('reconciled admin request schemas accept current fields and reject unknown or mistyped ones', () => {
   const registry = operations(admin, true);
@@ -211,25 +216,30 @@ test('journal remapping forwards the tax key only as a confirmed, enabled write'
   assert.deepEqual(JSON.parse(captured[0].init.body), { taxKey: '9', reason: 'review' });
 });
 
-test('feature module settings reach HTTP complete over MCP, and never without write mode or confirmation', { skip: product.profile !== 'admin' }, async () => {
+test('a full feature-module read-modify-write round trip over MCP preserves every setting; no write without write mode or confirmation', { skip: product.profile !== 'admin' }, async () => {
   const id = 'PUT /api/feature-modules';
   const bodies = [];
   const handler = (req, res) => {
     let text = '';
     req.on('data', chunk => { text += chunk; });
-    req.on('end', () => { bodies.push(text); res.setHeader('content-type', 'application/json'); res.end(text || '{}'); });
+    req.on('end', () => { if (req.method === 'PUT') bodies.push(text); res.setHeader('content-type', 'application/json'); res.end(text || JSON.stringify(modules)); });
   };
   await host(true, handler, async (client, received) => {
+    const current = (await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: 'GET /api/feature-modules', arguments: {} } })).structuredContent.result;
+    assert.deepEqual(Object.keys(current), Object.keys(moduleSchema));
+    assert.ok(reconciled.every(name => name in current));
+    const changed = { ...current, timeTrackingModule: false };
     const count = received.length;
     const unconfirmed = await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: id, arguments: { body: modules } } });
     assert.equal(unconfirmed.structuredContent.error.code, 'INVALID_INPUT');
     const unknown = await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: id, arguments: { body: { ...modules, unknownModule: true }, confirm: true } } });
     assert.equal(unknown.structuredContent.error.code, 'INVALID_INPUT');
     assert.equal(received.length, count);
-    const output = await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: id, arguments: { body: modules, confirm: true } } });
+    const output = await client.callTool({ name: prefix + '_call_operation', arguments: { operationId: id, arguments: { body: changed, confirm: true } } });
     assert.equal(output.isError, undefined);
     assert.deepEqual(received.slice(count).map(request => request.method + ' ' + request.url), [id]);
-    assert.deepEqual(JSON.parse(bodies[0]), modules);
+    assert.deepEqual(JSON.parse(bodies[0]), changed);
+    assert.deepEqual(Object.keys(JSON.parse(bodies[0])), Object.keys(moduleSchema));
   });
   await host(false, handler, async (client, received) => {
     const count = received.length;
