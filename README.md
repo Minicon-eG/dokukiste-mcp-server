@@ -31,7 +31,7 @@ The process speaks MCP over **stdio**; it does not open a web port. Configure th
 GitHub Releases contain a built, npm-compatible tarball:
 
 ```sh
-npx --yes --package=https://github.com/Minicon-eG/dokukiste-mcp-server/releases/download/v1.0.0/dokukiste-mcp-server-1.0.0.tgz dokukiste-mcp-server
+npx --yes --package=https://github.com/Minicon-eG/dokukiste-mcp-server/releases/download/v1.1.0/dokukiste-mcp-server-1.1.0.tgz dokukiste-mcp-server
 ```
 
 This uses a GitHub release asset. It does not require or claim npm registry publication.
