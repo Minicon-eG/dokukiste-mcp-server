@@ -177,6 +177,22 @@ test('snapshot preserves request properties named examples', () => {
  assert.ok(operation.inputSchema.$defs[referenced].properties.examples);
 });
 
+test('reminder-to-invoice workflow is reviewed: read-only suggestions, confirmed link, public signing excluded', () => {
+  const standard = catalog(snapshot, policy, 'standard');
+  const admin = catalog(snapshot, policy, 'admin');
+  const registry = operations(standard, false);
+  const suggestions = registry.find('GET /api/PdfFiles/{id}/linked-documents/reminder-suggestions');
+  assert.ok(suggestions.readOnly);
+  assert.deepEqual(suggestions.inputSchema.properties.path.required, ['id']);
+  assert.throws(() => registry.find('POST /api/PdfFiles/{id}/linked-documents'), /unavailable/);
+  assert.ok(operations(standard, true).find('POST /api/PdfFiles/{id}/linked-documents').inputSchema.required.includes('confirm'));
+  assert.ok(admin.operations.some(operation => operation.id === 'PUT /api/accounting/signatory/{mandant}'));
+  assert.ok([...standard.operations, ...admin.operations].every(operation => !operation.path.startsWith('/api/public/signing/')));
+  assert.ok([...standard.operations, ...admin.operations].every(operation => !operation.path.startsWith('/api/issue-bot/')));
+  assert.ok(admin.operations.some(operation => operation.id === 'POST /api/accounting/journal'));
+  assert.ok(registry.find('GET /api/time-tracking/calendar').readOnly);
+});
+
 const admin = catalog(snapshot, policy, 'admin');
 const moduleSchema = snapshot.components.schemas['Minicon.Dokukiste.Domain.Features.FeatureModuleSettings'].properties;
 // PUT /api/feature-modules replaces the stored object, so the fixture carries every current setting.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Update the reviewed API contract and bundled snapshot to DokuKiste v13.95.6.
+- Review 214 new operations since v13.80.0 against controller authorization: outgoing invoices, dunning, sales documents and templates, letter layouts, recurring invoices, ELSTER/EÜR, tax profiles, signatory, SKR special accounts, time tracking, calendar subscriptions and reminder-to-invoice suggestions (`GET /api/PdfFiles/{id}/linked-documents/reminder-suggestions`).
+- Exclude public token-based signing links for external recipients; drop the removed issue-bot routes.
+
 ## 1.1.0 — 2026-12-15
 
 - Keep the bundled snapshot mirrored with the admin product: the request schemas of the admin-only writes `PUT /api/feature-modules` and `PUT /api/accounting/journal/{id}/accounts` follow DokuKiste v13.95.6. This product does not expose either operation; its policy, profile and available operations are unchanged.
